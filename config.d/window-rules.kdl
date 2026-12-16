@@ -10,9 +10,9 @@ window-rule {
     }
 
     border {
-        on
-        width 1
-        active-color   "#363636"
+        off
+        width 2
+        active-color   "#BE95FF"
         inactive-color "#262626"
         urgent-color   "#ee5396"
     }
@@ -35,8 +35,15 @@ window-rule {
 
     opacity 1.0
     draw-border-with-background false
-    geometry-corner-radius 0
+    geometry-corner-radius 10
     clip-to-geometry true
+}
+
+window-rule {
+  match is-floating=true
+  border {
+    on
+  }
 }
 
 
@@ -45,7 +52,7 @@ window-rule {
   opacity 1.0
   open-floating true
   border {
-      off
+      on
   }
   default-column-width { fixed 1080; }
   default-window-height { fixed 920; }
@@ -97,6 +104,7 @@ window-rule {
 
 window-rule {
     match app-id=r#"zen$"# title="^Picture-in-Picture$"
+    match app-id=r#"glide-glide$"# title="^Picture-in-Picture$"
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     match title="^Picture in picture$"
     default-floating-position x=10 y=10 relative-to="bottom-right"

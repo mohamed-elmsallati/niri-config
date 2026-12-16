@@ -2,7 +2,6 @@
 
 // spawn-sh-at-startup "awww-daemon"
 spawn-sh-at-startup "noctalia"
-spawn-sh-at-startup "niri-float-sticky"
 
 // spawn-at-startup "bash" "-c" "systemctl --user import-environment XDG_MENU_PREFIX && kbuildsycoca6"
 

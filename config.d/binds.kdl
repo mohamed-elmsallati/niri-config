@@ -7,11 +7,12 @@ binds {
 
     Mod+S hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
 
-    Mod+Tab hotkey-overlay-title="Windows List" { spawn-sh "noctalia msg panel-toggle launcher /win";}
+    Mod+Tab hotkey-overlay-title="Windows List" { spawn-sh "noctalia msg window-switcher";}
     Mod+Z hotkey-overlay-title="Zed Projects" { spawn-sh "noctalia msg panel-toggle launcher /zed";}
     // Mod+G { spawn-sh "noctalia msg panel-toggle launcher /gd";}
     Mod+M hotkey-overlay-title="YT-Music Panel" { spawn-sh "noctalia msg panel-toggle aabidk20/yt-music:panel";}
     Mod+G hotkey-overlay-title="Github Dashboard" { spawn-sh "noctalia msg panel-toggle shangshui0302/github-kanban:kanban";}
+    Mod+U { spawn-sh "noctalia msg panel-toggle adam-gassem/pomodoro-heatmap:panel";}
     Mod+Alt+L hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
 
     Mod+V hotkey-overlay-title="Clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
@@ -20,6 +21,7 @@ binds {
     Mod+Slash hotkey-overlay-title="Emoji" { spawn-sh "noctalia msg panel-toggle launcher /emo";}
     Mod+Shift+U hotkey-overlay-title="Random Wallpaper" { spawn-sh "noctalia msg wallpaper-random"; }
     Mod+Shift+C hotkey-overlay-title="Color picker" { spawn-sh "noctalia msg panel-toggle oldirtty/color_picker:panel"; }
+    Mod+Shift+S hotkey-overlay-title="Reload Waybar" { spawn-sh "pkill waybar; waybar";}
     Mod+Alt+C hotkey-overlay-title="Calculator" { spawn-sh "noctalia msg panel-toggle yuuto/calculator:panel"; }
     Mod+Shift+W hotkey-overlay-title="Change Wallpaper" { spawn-sh "noctalia msg panel-toggle ashur-d/wallpaper-widget:hub"; }
 
@@ -33,7 +35,7 @@ binds {
     Mod+F2 hotkey-overlay-title="Screen-Toolkit" { spawn-sh "noctalia msg plugin alexander/screen-toolkit:service all toggle"; }
     Mod+F3 hotkey-overlay-title="Screen Recording" { spawn-sh "noctalia msg plugin noctalia/screen_recorder:service all toggle"; }
 
-    // Mod+P { spawn-sh "noctalia msg panel-toggle icefish/phone-connect:details";}
+    Mod+P { spawn-sh "noctalia msg panel-toggle 0rgl/localsend-plus:panel";}
     // Mod+F5 { spawn-sh "kitty --class Keyboard -e ~/go/bin/ditto"; }
     Mod+Shift+Slash hotkey-overlay-title="Cheatsheet" { spawn-sh "noctalia msg panel-toggle blackbartblues/keymap:panel";}
 
@@ -64,7 +66,7 @@ binds {
 
 
     Mod+Return { spawn-sh "kitty"; }
-    Super+E { spawn "nautilus"; }
+    Super+E { spawn "ski"; }
     Super+B { spawn "zen-browser"; }
 
     // Mod+Left hotkey-overlay-title="" { focus-column-left; }
@@ -136,8 +138,8 @@ binds {
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
 
 
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up 1"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down 1"; }
 
     XF86PowerOff         allow-when-locked=true { spawn-sh "noctalia msg panel-toggle session"; }
     XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }

@@ -48,6 +48,6 @@ gestures {
 }
 
 cursor {
-    xcursor-theme "Qogirr"
+    xcursor-theme "Future"
     xcursor-size 32
 }

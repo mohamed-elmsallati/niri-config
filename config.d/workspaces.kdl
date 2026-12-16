@@ -1,0 +1,93 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// 40 — Workspaces
+//
+// Named workspaces + the binds that drive them. Nothing here overrides an
+// existing bind in binds.kdl — every combination below is free.
+//
+// Named workspaces differ from niri's dynamic ones in three ways that matter:
+//   1. they always exist, even with no windows, so the list never shifts;
+//   2. actions can address them by name, which survives reordering, whereas
+//      an index just means "whatever is in that slot right now";
+//   3. they stick to the output they were created on.
+//
+// ── On the icons ────────────────────────────────────────────────────────────
+// niri draws no workspace bar of its own; it has no icon option for anything,
+// and `grep -ri icon niri-config/` comes back empty. A workspace's *name* is
+// therefore the only per-workspace string niri will ever hand out — so the icon
+// lives there, and it shows up in whatever bar renders the name (Noctalia here).
+//
+// Two consequences:
+//   • the glyph must exist in that bar's font — the bar uses a Nerd Font, or
+//     you get a tofu box;
+//   • the name is an exact-match key, so the binds below repeat the glyph.
+//     Change one and you must change the other, or the bind stops resolving.
+//
+// Glyphs are Material Design Icons from the Nerd Fonts patch, verified present
+// in both installed Nerd faces (BlexMono, DepartureMono Nerd Font Propo):
+//   󰖟 U+F059F md-web            󰅩 U+F0169 md-code_braces
+//   󰻞 U+F0EDE md-chat_outline
+// ─────────────────────────────────────────────────────────────────────────────
+
+// var icons = @["", "", "", "", "", "", ""]
+workspace "1: "
+workspace "2: 󰈹"
+workspace "3: 󰅪"
+workspace "4: "
+workspace "5: "
+// Pin a workspace to specific outputs, in preference order:
+//   workspace "󰈔 mail" {
+//       open-on-output "eDP-1"
+//       open-on-output "DP-1"
+//   }
+binds {
+    // ── Named workspaces ────────────────────────────────────────────────────
+    // Jump by name, so the key always lands on the same workspace.
+    Mod+1 hotkey-overlay-title="Code" repeat=false { focus-workspace "1: "; }
+    Mod+2 hotkey-overlay-title="Web"  repeat=false { focus-workspace "2: 󰈹"; }
+    Mod+3 hotkey-overlay-title="Chat" repeat=false { focus-workspace "3: 󰅪"; }
+    Mod+4 hotkey-overlay-title="Notes" repeat=false { focus-workspace "4: "; }
+    Mod+5 hotkey-overlay-title="Other" repeat=false { focus-workspace "5: "; }
+
+    // Send the focused window to a named workspace, staying put.
+    Mod+Shift+1 hotkey-overlay-title="Window to Code" { move-window-to-workspace "1: "; }
+    Mod+Shift+2 hotkey-overlay-title="Window to Web"  { move-window-to-workspace "2: 󰈹"; }
+    Mod+Shift+3 hotkey-overlay-title="Window to Chat" { move-window-to-workspace "3: 󰅪"; }
+    Mod+Shift+4 hotkey-overlay-title="Window to Notes" { move-window-to-workspace "4: "; }
+    Mod+Shift+5 hotkey-overlay-title="Window to Other" { move-window-to-workspace "5: "; }
+
+
+    // ── Moving around ───────────────────────────────────────────────────────
+    Mod+WheelScrollDown cooldown-ms=150 hotkey-overlay-title="Next Workspace"     { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 hotkey-overlay-title="Previous Workspace" { focus-workspace-up; }
+    Mod+Shift+Tab                   hotkey-overlay-title="Last Workspace"       { focus-workspace-previous; }
+
+    // Send the whole column above / below.
+    Mod+Ctrl+Up   hotkey-overlay-title="Column Up"   { move-column-to-workspace-up; }
+    Mod+Ctrl+Down hotkey-overlay-title="Column Down" { move-column-to-workspace-down; }
+
+    // ── Reordering the list itself ──────────────────────────────────────────
+    // These move the workspace slot, not the windows inside it.
+    Mod+Shift+Page_Down hotkey-overlay-title="Workspace Down" { move-workspace-down; }
+    Mod+Shift+Page_Up   hotkey-overlay-title="Workspace Up"   { move-workspace-up; }
+
+    // ── Handing a workspace to another monitor ──────────────────────────────
+    // No-op on a single-monitor setup; useful the moment you plug one in.
+    Mod+Ctrl+Shift+Left  hotkey-overlay-title="Workspace Left"  { move-workspace-to-monitor-left; }
+    Mod+Ctrl+Shift+Right hotkey-overlay-title="Workspace Right" { move-workspace-to-monitor-right; }
+    Mod+Ctrl+Shift+Up    hotkey-overlay-title="Workspace Up"    { move-workspace-to-monitor-up; }
+    Mod+Ctrl+Shift+Down  hotkey-overlay-title="Workspace Down"  { move-workspace-to-monitor-down; }
+}
+
+// ── Landing apps on a workspace ─────────────────────────────────────────────
+// at-startup only fires for windows niri sees already running on login; drop
+// the flag to catch them whenever they're launched.
+//
+// window-rule {
+//     match app-id="zen"
+//     open-on-workspace "󰖟 web"
+// }
+//
+// window-rule {
+//     match app-id=r#"^kitty$"#
+//     open-on-workspace "󰅩 code"
+// }
